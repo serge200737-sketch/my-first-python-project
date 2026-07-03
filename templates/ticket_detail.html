@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Заявка #{{ ticket.id }}{% endblock %}
+{% block content %}
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+                <h2>🎫 {{ ticket.title }}</h2>
+                <span class="badge 
+                    {% if ticket.status == 'Новая' %}bg-primary
+                    {% elif ticket.status == 'В работе' %}bg-warning text-dark
+                    {% elif ticket.status == 'Решена' %}bg-success
+                    {% else %}bg-secondary{% endif %} 
+                    fs-6">{{ ticket.status }}</span>
+            </div>
+            
+            <hr>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <strong>👤 Автор:</strong> {{ ticket.author.username }}
+                </div>
+                <div class="col-md-6">
+                    <strong>🛠 Исполнитель:</strong> 
+                    {% if ticket.assigned_user %}
+                        {{ ticket.assigned_user.username }}
+                    {% else %}
+                        <span class="text-muted">Не назначен</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <strong>📅 Создана:</strong> {{ ticket.created_at.strftime('%d.%m.%Y %H:%M') }}
+                </div>
+                <div class="col-md-4">
+                    <strong>🔄 Обновлена:</strong> {{ ticket.updated_at.strftime('%d.%m.%Y %H:%M') }}
+                </div>
+                <div class="col-md-4">
+                    <strong>🔥 Приоритет:</strong> 
+                    {% if ticket.priority == 'Высокий' %}
+                        <span class="badge bg-danger">{{ ticket.priority }}</span>
+                    {% elif ticket.priority == 'Средний' %}
+                        <span class="badge bg-warning text-dark">{{ ticket.priority }}</span>
+                    {% else %}
+                        <span class="badge bg-secondary">{{ ticket.priority }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5>📝 Описание:</h5>
+                    <p style="white-space: pre-wrap;">{{ ticket.description }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <a href="/tickets" class="btn btn-outline-primary">← Назад к списку</a>
+{% endblock %}

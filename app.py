@@ -115,5 +115,44 @@ def logout():
     return redirect(url_for('index'))
 
 
+# --- Список заявок ---
+@app.route('/tickets')
+@login_required
+def tickets():
+    all_tickets = Ticket.query.order_by(Ticket.created_at.desc()).all()
+    return render_template('tickets.html', tickets=all_tickets)
+
+
+# --- Создание заявки ---
+@app.route('/tickets/new', methods=['GET', 'POST'])
+@login_required
+def new_ticket():
+    if request.method == 'POST':
+        title = request.form.get('title')
+        description = request.form.get('description')
+        priority = request.form.get('priority')
+
+        ticket = Ticket(
+            title=title,
+            description=description,
+            priority=priority,
+            user_id=current_user.id
+        )
+        db.session.add(ticket)
+        db.session.commit()
+
+        flash('Заявка успешно создана!', 'success')
+        return redirect(url_for('tickets'))
+
+    return render_template('new_ticket.html')
+
+
+# --- Просмотр заявки ---
+@app.route('/tickets/<int:ticket_id>')
+@login_required
+def ticket_detail(ticket_id):
+    ticket = Ticket.query.get_or_404(ticket_id)
+    return render_template('ticket_detail.html', ticket=ticket)
+
 if __name__ == '__main__':
     app.run(debug=True)
