@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+    <div class="card shadow">
+        <div class="card-body text-center">
+            <h1 class="card-title">🎫 Система учёта заявок</h1>
+            {% if current_user.is_authenticated %}
+                <p>Добро пожаловать, <strong>{{ current_user.username }}</strong>!</p>
+                <a href="/tickets" class="btn btn-primary">Список заявок</a>
+                <a href="/tickets/new" class="btn btn-success">Создать заявку</a>
+            {% else %}
+                <p>Войдите или зарегистрируйтесь, чтобы начать работу.</p>
+                <a href="/login" class="btn btn-primary">Войти</a>
+                <a href="/register" class="btn btn-outline-primary">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
